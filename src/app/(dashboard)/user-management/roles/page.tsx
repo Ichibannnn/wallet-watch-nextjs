@@ -1,22 +1,25 @@
 "use client";
 
+import { toast } from "sonner";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Ellipsis, Pencil, Plus, Search, Trash2, X } from "lucide-react";
-import { toast } from "sonner";
 
-import { ModuleHeader } from "@/components/dashboard/module-header";
-import { RoleDialog } from "@/components/user-management/role-dialog";
 import { useAuth } from "@/components/auth/auth-provider";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
+
+import { ALL_MODULE_KEYS, MODULE_LABELS } from "@/lib/rbac/modules";
+import { ModuleHeader } from "@/components/dashboard/module-header";
+import { RoleDialog } from "@/components/user-management/role-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+
 import { Pagination, type PageSize } from "@/components/ui/pagination";
+import type { PageMeta, RoleRecord } from "@/lib/user-management/types";
+
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { ALL_MODULE_KEYS, MODULE_LABELS } from "@/lib/rbac/modules";
-import type { PageMeta, RoleRecord } from "@/lib/user-management/types";
 import { EmptyState, TableSkeleton } from "@/components/data-table/data-tables-states";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
@@ -258,18 +261,6 @@ export default function UserRolesPage() {
                           </DropdownMenuContent>
                         </DropdownMenu>
                       </div>
-                      {/* <div className="flex justify-end gap-1">
-                        {canManage && (
-                          <Button variant="ghost" size="icon" onClick={() => openEdit(role)} aria-label={`Edit ${role.name}`}>
-                            <Pencil className="size-4" />
-                          </Button>
-                        )}
-                        {canManage && !role.isSystem && (
-                          <Button variant="ghost" size="icon" onClick={() => handleDelete(role)} aria-label={`Delete ${role.name}`}>
-                            <Trash2 className="size-4" />
-                          </Button>
-                        )}
-                      </div> */}
                     </TableCell>
                   </TableRow>
                 );
